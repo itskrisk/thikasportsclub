@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import { AerialShowcase } from './components/AerialShowcase'
 import { ChampionshipBanner } from './components/ChampionshipBanner'
@@ -10,6 +10,7 @@ import { HistorySection } from './components/HistorySection'
 import { LocationSection } from './components/LocationSection'
 import { MemberLoginModal } from './components/MemberLoginModal'
 import { Navbar } from './components/Navbar'
+import { PageLoader } from './components/PageLoader'
 import { QuoteBanner } from './components/QuoteBanner'
 import { TennisHealthSection } from './components/TennisHealthSection'
 import { WelcomeSection } from './components/WelcomeSection'
@@ -17,8 +18,32 @@ import { WelcomeSection } from './components/WelcomeSection'
 function App() {
   const [loginOpen, setLoginOpen] = useState(false)
 
+  useEffect(() => {
+    const targets = document.querySelectorAll('.split__inner, .banner__inner')
+    if (!targets.length) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          }
+        }
+      },
+      { threshold: 0.18, rootMargin: '0px 0px -40px 0px' },
+    )
+
+    for (const el of targets) {
+      observer.observe(el)
+    }
+
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <>
+      <PageLoader />
       <Navbar onOpenLogin={() => setLoginOpen(true)} />
       <main>
         <Hero />

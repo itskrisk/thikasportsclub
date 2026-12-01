@@ -1,4 +1,47 @@
 /* ==========================================================================
+   Page Reload Loader
+   ========================================================================== */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: var(--color-forest);
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.loader--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader__logo {
+  width: clamp(110px, 16vw, 150px);
+  height: clamp(110px, 16vw, 150px);
+  object-fit: contain;
+  display: block;
+  animation: loaderLogoIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes loaderLogoIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
    Navigation Bar (part of Hero, scrolls with page, fully transparent)
    ========================================================================== */
 
@@ -220,7 +263,7 @@
 .hero__title {
   font-family: var(--font-serif);
   font-weight: 300;
-  font-size: clamp(2.6rem, 4.8vw, 4.6rem);
+  font-size: clamp(3.38rem, 6.2vw, 5.95rem);
   line-height: 1.05;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -776,6 +819,70 @@
   }
 }
 
+/* Text-only scroll reveal transitions */
+.split__eyebrow,
+.split__heading,
+.split__body,
+.split__details,
+.split__actions,
+.banner__eyebrow,
+.banner__quote,
+.banner__caption {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.split__inner.is-visible .split__eyebrow,
+.banner__inner.is-visible .banner__eyebrow {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0ms;
+}
+
+.split__inner.is-visible .split__heading,
+.banner__inner.is-visible .banner__quote {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 120ms;
+}
+
+.split__inner.is-visible .split__body,
+.banner__inner.is-visible .banner__caption {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 220ms;
+}
+
+.split__inner.is-visible .split__details {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 300ms;
+}
+
+.split__inner.is-visible .split__actions {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 340ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split__eyebrow,
+  .split__heading,
+  .split__body,
+  .split__details,
+  .split__actions,
+  .banner__eyebrow,
+  .banner__quote,
+  .banner__caption {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 @media (max-width: 1199px) {
   .navbar {
     padding: 1.25rem 1.5rem;
@@ -803,8 +910,19 @@
     padding-bottom: 0;
   }
 
+  .hero__video {
+    transform: none;
+    object-position: 55% center;
+  }
+
   .hero__title {
-    font-size: clamp(1.85rem, 6.2vw, 3.35rem);
+    font-size: clamp(2.4rem, 8vw, 4.35rem);
+    line-height: 1.15;
+  }
+
+  .hero__title-break {
+    display: block;
+    margin-top: 0.1em;
   }
 
   .split__grid {
@@ -815,7 +933,8 @@
   .split__content,
   .split--media-right .split__content {
     order: 1;
-    padding: 4.5rem 3.25rem;
+    min-height: 520px;
+    padding: 6rem 3.25rem;
   }
 
   .split__inner {
@@ -824,16 +943,20 @@
 
   .split__eyebrow {
     margin-top: 0;
-    margin-bottom: 32px;
+    margin-bottom: 47px;
   }
 
   .split__heading {
-    margin-bottom: 32px;
+    margin-bottom: 47px;
   }
 
   .split__body {
-    gap: 18px;
-    margin-bottom: 32px;
+    gap: 26px;
+    margin-bottom: 46px;
+  }
+
+  .split__details {
+    margin-bottom: 40px;
   }
 
   .split__media,
@@ -844,7 +967,15 @@
   }
 
   .banner {
-    padding: 4.25rem 2.25rem;
+    padding: 6rem 2.5rem;
+  }
+
+  .banner__eyebrow {
+    margin-bottom: 36px;
+  }
+
+  .banner__quote {
+    margin-bottom: 36px;
   }
 
   .aerial {
@@ -911,26 +1042,31 @@
 
   .split__content,
   .split--media-right .split__content {
-    padding: 4.25rem 1.75rem;
+    min-height: 490px;
+    padding: 5.5rem 2rem;
   }
 
   .split__eyebrow {
     font-size: 9.5px;
     letter-spacing: 0.24em;
-    margin-bottom: 30px;
+    margin-bottom: 44px;
   }
 
   .split__heading {
     font-size: clamp(1.65rem, 6.2vw, 2.05rem);
     letter-spacing: 0.18em;
-    margin-bottom: 30px;
+    margin-bottom: 44px;
   }
 
   .split__body {
     font-size: 11.5px;
     line-height: 1.85;
-    gap: 18px;
-    margin-bottom: 32px;
+    gap: 24px;
+    margin-bottom: 44px;
+  }
+
+  .split__details {
+    margin-bottom: 38px;
   }
 
   .split__cta {
@@ -939,7 +1075,7 @@
   }
 
   .banner {
-    padding: 4rem 1.75rem;
+    padding: 5.5rem 2rem;
   }
 
   .footer {

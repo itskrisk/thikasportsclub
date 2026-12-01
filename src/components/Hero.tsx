@@ -27,7 +27,9 @@ export function Hero() {
       <div className="hero__overlay" aria-hidden="true" />
 
       <div className="hero__content">
-        <h1 className="hero__title">Live the legacy</h1>
+        <h1 className="hero__title">
+          Live the <span className="hero__title-break">legacy</span>
+        </h1>
       </div>
 
       <nav className="hero__links" aria-label="Club sections">
