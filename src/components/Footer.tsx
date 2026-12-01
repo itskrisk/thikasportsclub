@@ -1,0 +1,79 @@
+import newLogo from '../assets/Logo/NEWLOGO.png'
+
+const INFORMATION_ITEMS = [
+  'Careers',
+  'As Featured In',
+  'Disclaimer',
+  'Cookie Notice',
+  'Manage Cookies',
+  'Privacy Policy',
+]
+
+const CLUB_ITEMS = [
+  'Golf',
+  'Clubhouse',
+  'Tennis & Health',
+  'Timeline',
+  'Sustainability',
+  'Membership',
+  'Foundation',
+]
+
+export function Footer() {
+  return (
+    <footer className="footer">
+      <div className="footer__top">
+        <div className="footer__columns">
+          <div className="footer__col">
+            <h3 className="footer__heading">Information</h3>
+            <ul className="footer__list">
+              {INFORMATION_ITEMS.map((item) => (
+                <li key={item}>
+                  <a href="#top" className="footer__link">
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="footer__col">
+            <h3 className="footer__heading">Thika Sports Club</h3>
+            <ul className="footer__list">
+              {CLUB_ITEMS.map((item) => (
+                <li key={item}>
+                  <a href="#top" className="footer__link">
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="footer__brand">
+          <img
+            src={newLogo}
+            alt="Thika Sports Club"
+            className="footer__logo"
+          />
+        </div>
+      </div>
+
+      <div className="footer__bottom">
+        <p className="footer__credit">
+          Created by{' '}
+          <a
+            href="https://muncheez.co.ke/company/story"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer__credit-link"
+          >
+            Muncheez Technologies Limited
+          </a>
+        </p>
+        <p className="footer__copyright">&copy; 2026 Thika Sports Club</p>
+      </div>
+    </footer>
+  )
+}

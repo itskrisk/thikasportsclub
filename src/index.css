@@ -1,0 +1,66 @@
+:root {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Montserrat', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+
+  --color-ivory: #f7f4ee;
+  --color-ivory-soft: #efeae0;
+  --color-sage: #636f5d;
+  --color-forest: #12231a;
+  --color-forest-deep: #0b1610;
+  --color-ink: #1e2320;
+  --color-muted: #5b615d;
+  --color-gold: #a6894e;
+  --color-gold-light: #d4be8d;
+  --color-white: #ffffff;
+  --color-rule: rgba(18, 35, 26, 0.14);
+
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--color-ink);
+  background-color: var(--color-ivory);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
