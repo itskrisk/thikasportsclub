@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import heroPoster from '../assets/images/hero-poster.jpg'
 import heroVideo from '../assets/images/HEROVIDEO.mp4'
 import { ROUTES } from '../routes'
 import { CrossfadeImages, type CrossfadeImageItem } from './CrossfadeImages'
@@ -63,6 +64,7 @@ export function Hero({
           ref={videoRef}
           className="hero__video"
           src={heroVideo}
+          poster={heroPoster}
           autoPlay
           muted
           loop
