@@ -1,10 +1,10 @@
-const AERIAL_IMAGE = 'https://assets.mixkit.co/videos/41537/41537-thumb-720-0.jpg'
+import img0642 from '../assets/images/IMG_0642.jpg'
 
 export function AerialShowcase() {
   return (
     <section className="aerial" aria-label="Aerial view of Thika Sports Club">
       <img
-        src={AERIAL_IMAGE}
+        src={img0642}
         alt="Aerial view of the golf course grounds"
         className="aerial__image"
         loading="lazy"

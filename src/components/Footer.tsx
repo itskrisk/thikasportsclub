@@ -19,7 +19,11 @@ const CLUB_ITEMS = [
   'Foundation',
 ]
 
-export function Footer() {
+interface FooterProps {
+  onManageCookies: () => void
+}
+
+export function Footer({ onManageCookies }: FooterProps) {
   return (
     <footer className="footer">
       <div className="footer__top">
@@ -29,9 +33,19 @@ export function Footer() {
             <ul className="footer__list">
               {INFORMATION_ITEMS.map((item) => (
                 <li key={item}>
-                  <a href="#top" className="footer__link">
-                    {item}
-                  </a>
+                  {item === 'Manage Cookies' ? (
+                    <button
+                      type="button"
+                      className="footer__link"
+                      onClick={onManageCookies}
+                    >
+                      {item}
+                    </button>
+                  ) : (
+                    <a href="#top" className="footer__link">
+                      {item}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

@@ -1,6 +1,5 @@
+import gg1 from '../assets/images/gg1.jpeg'
 import { SplitSection } from './SplitSection'
-
-const WELCOME_IMAGE = 'https://assets.mixkit.co/videos/2036/2036-thumb-720-0.jpg'
 
 const WELCOME_PARAGRAPHS = [
   'Whether the jacaranda and bougainvillea are in bloom along the sweeping approach or the golden highland light settles across the Alpine-style Clubhouse, a timeless experience awaits your arrival at Thika Sports Club, where you cannot help but feel at home.',
@@ -14,7 +13,7 @@ export function WelcomeSection() {
       id="welcome"
       theme="sage"
       mediaPosition="left"
-      imageSrc={WELCOME_IMAGE}
+      imageSrc={gg1}
       imageAlt="Fairways and greens at Thika Sports Club"
       eyebrow="Unrivalled Excellence"
       heading="Welcome Home"

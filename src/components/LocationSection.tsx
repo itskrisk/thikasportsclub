@@ -1,6 +1,5 @@
+import mapImg from '../assets/images/map.jpg'
 import { SplitSection } from './SplitSection'
-
-const LOCATION_IMAGE = 'https://assets.mixkit.co/videos/2044/2044-thumb-720-0.jpg'
 
 const LOCATION_PARAGRAPHS = [
   'Set amidst tranquil tree-lined fairways in the fertile highlands of Kiambu County, just 45 minutes north-east of Nairobi, Thika Sports Club offers a serene retreat from city living.',
@@ -12,8 +11,8 @@ export function LocationSection() {
       id="location"
       theme="stone"
       mediaPosition="left"
-      imageSrc={LOCATION_IMAGE}
-      imageAlt="Thika Sports Club estate grounds"
+      imageSrc={mapImg}
+      imageAlt="Map and location of Thika Sports Club"
       eyebrow="Location"
       heading="Discover Thika"
       paragraphs={LOCATION_PARAGRAPHS}

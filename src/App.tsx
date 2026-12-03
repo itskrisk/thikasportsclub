@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import { AerialShowcase } from './components/AerialShowcase'
 import { ChampionshipBanner } from './components/ChampionshipBanner'
+import { CookieBanner } from './components/CookieBanner'
 import { Footer } from './components/Footer'
 import { FoundationSection } from './components/FoundationSection'
 import { GolfSection } from './components/GolfSection'
@@ -17,6 +18,7 @@ import { WelcomeSection } from './components/WelcomeSection'
 
 function App() {
   const [loginOpen, setLoginOpen] = useState(false)
+  const [manageCookiesOpen, setManageCookiesOpen] = useState(false)
 
   useEffect(() => {
     const targets = document.querySelectorAll('.split__inner, .banner__inner')
@@ -62,7 +64,11 @@ function App() {
         <HistorySection />
         <LocationSection />
       </main>
-      <Footer />
+      <Footer onManageCookies={() => setManageCookiesOpen(true)} />
+      <CookieBanner
+        forceOpen={manageCookiesOpen}
+        onCloseManage={() => setManageCookiesOpen(false)}
+      />
       <MemberLoginModal
         isOpen={loginOpen}
         onClose={() => setLoginOpen(false)}

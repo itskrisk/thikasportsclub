@@ -1,6 +1,5 @@
+import img5992 from '../assets/images/IMG_5992.jpg'
 import { SplitSection } from './SplitSection'
-
-const GOLF_IMAGE = 'https://assets.mixkit.co/videos/2029/2029-thumb-720-0.jpg'
 
 const GOLF_PARAGRAPHS = [
   "Thika Sports Club's tour de force, naturally, is our 18-hole, par-72 championship golf course, painstakingly maintained and framed by mature indigenous trees and highland fairways. Steeped in history since 1932, the layout promises the perfect balance of challenge, prestige, and playability among natural beauty and excellent company.",
@@ -13,7 +12,7 @@ export function GolfSection() {
       id="golf"
       theme="forest"
       mediaPosition="right"
-      imageSrc={GOLF_IMAGE}
+      imageSrc={img5992}
       imageAlt="Championship golf at Thika Sports Club"
       eyebrow="In the footsteps of Champions"
       heading="Legendary Golf"
