@@ -24,7 +24,7 @@ const CLUB_ITEMS: FooterItem[] = [
   { label: 'Tennis & Health', to: ROUTES.tennisHealth },
   { label: 'Timeline', to: ROUTES.timeline },
   { label: 'Sustainability', comingSoon: true },
-  { label: 'Membership', to: ROUTES.membership },
+  { label: 'Membership', comingSoon: true },
   { label: 'Foundation', comingSoon: true },
 ]
 
