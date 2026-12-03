@@ -4,8 +4,9 @@ interface SplitSectionProps {
   id: string
   theme: 'sage' | 'forest' | 'stone' | 'linen'
   mediaPosition?: 'left' | 'right'
-  imageSrc: string
-  imageAlt: string
+  imageSrc?: string
+  imageAlt?: string
+  media?: ReactNode
   eyebrow: string
   heading: string
   paragraphs: string[]
@@ -19,7 +20,8 @@ export function SplitSection({
   theme,
   mediaPosition = 'left',
   imageSrc,
-  imageAlt,
+  imageAlt = '',
+  media,
   eyebrow,
   heading,
   paragraphs,
@@ -38,12 +40,14 @@ export function SplitSection({
     >
       <div className="split__grid">
         <div className="split__media">
-          <img
-            src={imageSrc}
-            alt={imageAlt}
-            className="split__image"
-            loading="lazy"
-          />
+          {media ?? (
+            <img
+              src={imageSrc}
+              alt={imageAlt}
+              className="split__image"
+              loading="lazy"
+            />
+          )}
         </div>
 
         <div className="split__content">

@@ -359,15 +359,20 @@
   order: 1;
 }
 
-.split__image {
+.split__image,
+.split__map {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  border: 0;
   border-radius: 0;
   display: block;
+}
+
+.split__image {
+  object-fit: cover;
+  object-position: center;
 }
 
 .split__content {
@@ -1110,8 +1115,8 @@
   .split__media,
   .split--media-right .split__media {
     order: 2;
-    height: 46vh;
-    min-height: 290px;
+    height: 62vh;
+    min-height: 440px;
   }
 
   .banner {
@@ -1127,8 +1132,8 @@
   }
 
   .aerial {
-    height: 46vh;
-    min-height: 290px;
+    height: 62vh;
+    min-height: 440px;
   }
 
   .footer {
