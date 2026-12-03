@@ -2,36 +2,69 @@ import { Link } from 'react-router-dom'
 import newLogo from '../assets/Logo/NEWLOGO.png'
 import { ROUTES } from '../routes'
 
-const INFORMATION_ITEMS = [
-  'Careers',
-  'As Featured In',
-  'Disclaimer',
-  'Cookie Notice',
-  'Manage Cookies',
-  'Privacy Policy',
-]
-
-const CLUB_ITEMS = [
-  'Golf',
-  'Clubhouse',
-  'Tennis & Health',
-  'Timeline',
-  'Sustainability',
-  'Membership',
-  'Foundation',
-]
-
-const CLUB_ROUTE_MAP: Record<string, string> = {
-  Golf: ROUTES.golf,
-  Clubhouse: ROUTES.clubhouse,
-  'Tennis & Health': ROUTES.tennisHealth,
-  Timeline: ROUTES.timeline,
-  Membership: ROUTES.membership,
-  Foundation: ROUTES.foundation,
+interface FooterItem {
+  label: string
+  to?: string
+  isButton?: boolean
+  comingSoon?: boolean
 }
+
+const INFORMATION_ITEMS: FooterItem[] = [
+  { label: 'Careers', comingSoon: true },
+  { label: 'As Featured In', comingSoon: true },
+  { label: 'Disclaimer', to: ROUTES.disclaimer },
+  { label: 'Cookie Notice', to: ROUTES.cookieNotice },
+  { label: 'Manage Cookies', isButton: true },
+  { label: 'Privacy Policy', to: ROUTES.privacyPolicy },
+]
+
+const CLUB_ITEMS: FooterItem[] = [
+  { label: 'Golf', to: ROUTES.golf },
+  { label: 'Clubhouse', to: ROUTES.clubhouse },
+  { label: 'Tennis & Health', to: ROUTES.tennisHealth },
+  { label: 'Timeline', to: ROUTES.timeline },
+  { label: 'Sustainability', comingSoon: true },
+  { label: 'Membership', to: ROUTES.membership },
+  { label: 'Foundation', comingSoon: true },
+]
 
 interface FooterProps {
   onManageCookies: () => void
+}
+
+function FooterList({
+  items,
+  onManageCookies,
+}: {
+  items: FooterItem[]
+  onManageCookies: () => void
+}) {
+  return (
+    <ul className="footer__list">
+      {items.map((item) => (
+        <li key={item.label}>
+          {item.isButton ? (
+            <button
+              type="button"
+              className="footer__link"
+              onClick={onManageCookies}
+            >
+              {item.label}
+            </button>
+          ) : item.comingSoon ? (
+            <span className="footer__link footer__link--soon">
+              {item.label}
+              <span className="footer__soon">Coming soon</span>
+            </span>
+          ) : (
+            <Link to={item.to ?? ROUTES.home} className="footer__link">
+              {item.label}
+            </Link>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 export function Footer({ onManageCookies }: FooterProps) {
@@ -41,41 +74,18 @@ export function Footer({ onManageCookies }: FooterProps) {
         <div className="footer__columns">
           <div className="footer__col">
             <h3 className="footer__heading">Information</h3>
-            <ul className="footer__list">
-              {INFORMATION_ITEMS.map((item) => (
-                <li key={item}>
-                  {item === 'Manage Cookies' ? (
-                    <button
-                      type="button"
-                      className="footer__link"
-                      onClick={onManageCookies}
-                    >
-                      {item}
-                    </button>
-                  ) : (
-                    <Link to="/#top" className="footer__link">
-                      {item}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <FooterList
+              items={INFORMATION_ITEMS}
+              onManageCookies={onManageCookies}
+            />
           </div>
 
           <div className="footer__col">
             <h3 className="footer__heading">Thika Sports Club</h3>
-            <ul className="footer__list">
-              {CLUB_ITEMS.map((item) => (
-                <li key={item}>
-                  <Link
-                    to={CLUB_ROUTE_MAP[item] ?? '/#top'}
-                    className="footer__link"
-                  >
-                    {item}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <FooterList
+              items={CLUB_ITEMS}
+              onManageCookies={onManageCookies}
+            />
           </div>
         </div>
 

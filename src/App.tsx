@@ -11,6 +11,12 @@ import { GolfPage } from './components/GolfPage'
 import { GolfSection } from './components/GolfSection'
 import { Hero } from './components/Hero'
 import { HistorySection } from './components/HistorySection'
+import {
+  COOKIE_SECTIONS,
+  DISCLAIMER_SECTIONS,
+  LegalPage,
+  PRIVACY_SECTIONS,
+} from './components/LegalPage'
 import { LocationSection } from './components/LocationSection'
 import { MemberLoginModal } from './components/MemberLoginModal'
 import { Navbar } from './components/Navbar'
@@ -123,6 +129,40 @@ function App() {
           <Route path={ROUTES.golf} element={<GolfPage />} />
           <Route path={ROUTES.tennisHealth} element={<TennisHealthPage />} />
           <Route path={ROUTES.timeline} element={<TimelinePage />} />
+          <Route
+            path={ROUTES.privacyPolicy}
+            element={
+              <LegalPage
+                eyebrow="Club Governance"
+                title="Privacy Policy"
+                updated="December 2026"
+                sections={PRIVACY_SECTIONS}
+              />
+            }
+          />
+          <Route
+            path={ROUTES.cookieNotice}
+            element={
+              <LegalPage
+                eyebrow="Club Governance"
+                title="Cookie Notice"
+                updated="December 2026"
+                sections={COOKIE_SECTIONS}
+                onManageCookies={() => setManageCookiesOpen(true)}
+              />
+            }
+          />
+          <Route
+            path={ROUTES.disclaimer}
+            element={
+              <LegalPage
+                eyebrow="Club Governance"
+                title="Disclaimer"
+                updated="December 2026"
+                sections={DISCLAIMER_SECTIONS}
+              />
+            }
+          />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

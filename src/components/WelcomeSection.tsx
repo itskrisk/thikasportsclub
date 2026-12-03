@@ -1,12 +1,10 @@
 import fac1 from '../assets/images/fac1.jpg'
-import gg1 from '../assets/images/gg1.jpeg'
 import img6092 from '../assets/images/IMG_6092.jpg'
 import { SplitSection } from './SplitSection'
 
 const WELCOME_IMAGES = [
   { src: fac1, alt: 'Thika Sports Club Clubhouse and lawn' },
   { src: img6092, alt: 'Scenic grounds at Thika Sports Club' },
-  { src: gg1, alt: 'Greens at Thika Sports Club' },
 ]
 
 const WELCOME_PARAGRAPHS = [

@@ -672,6 +672,28 @@
   opacity: 0.65;
 }
 
+.footer__link--soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: default;
+  opacity: 0.72;
+}
+
+.footer__link--soon:hover {
+  opacity: 0.72;
+}
+
+.footer__soon {
+  font-family: var(--font-ui);
+  font-size: 7.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #2c302b;
+  opacity: 0.68;
+}
+
 .footer__brand {
   display: flex;
   justify-content: flex-end;
@@ -1060,6 +1082,93 @@
 .not-found .split__cta {
   color: var(--color-ivory);
   border-bottom-color: var(--color-ivory);
+}
+
+/* ==========================================================================
+   Legal & Governance Pages
+   ========================================================================== */
+
+.legal__hero {
+  position: relative;
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+  padding: clamp(9.5rem, 16vw, 12rem) 1.5rem clamp(4rem, 7vw, 5.5rem);
+  text-align: center;
+  overflow: hidden;
+}
+
+.legal__hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.legal__eyebrow {
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(247, 244, 238, 0.72);
+  margin-bottom: 18px;
+}
+
+.legal__title {
+  font-family: 'Cormorant', var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.1rem, 3.6vw, 3.25rem);
+  line-height: 1.12;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-white);
+  margin-bottom: 14px;
+}
+
+.legal__updated {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  color: rgba(247, 244, 238, 0.72);
+}
+
+.legal__body {
+  background-color: var(--color-ivory);
+  color: #2c302b;
+  padding: clamp(3.5rem, 6vw, 5.5rem) 1.5rem;
+}
+
+.legal__container {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.legal__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.legal__heading {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #1e221d;
+}
+
+.legal__text {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.85;
+  color: #3d423b;
+}
+
+.legal__actions {
+  padding-top: 0.5rem;
 }
 
 /* ==========================================================================

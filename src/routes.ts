@@ -4,6 +4,9 @@ export const ROUTES = {
   golf: '/golf',
   tennisHealth: '/tennis-health',
   timeline: '/timeline',
+  privacyPolicy: '/privacy-policy',
+  cookieNotice: '/cookie-notice',
+  disclaimer: '/disclaimer',
   membership: '/#membership',
   foundation: '/#foundation',
   careers: '/#footer',
@@ -34,5 +37,20 @@ export const ROUTE_META: Record<string, { title: string; description: string }> 
     title: 'Our Timeline | Thika Sports Club',
     description:
       'Take a scroll through more than a century of Thika Sports Club history, from 1922 to the present day.',
+  },
+  [ROUTES.privacyPolicy]: {
+    title: 'Privacy Policy | Thika Sports Club',
+    description:
+      'How Thika Sports Club collects, protects, and manages personal data and member privacy.',
+  },
+  [ROUTES.cookieNotice]: {
+    title: 'Cookie Notice | Thika Sports Club',
+    description:
+      'Details on the essential, preference, analytics, and marketing cookies used by Thika Sports Club.',
+  },
+  [ROUTES.disclaimer]: {
+    title: 'Disclaimer | Thika Sports Club',
+    description:
+      'Website terms of use, accuracy notice, and legal disclaimer for Thika Sports Club.',
   },
 }
