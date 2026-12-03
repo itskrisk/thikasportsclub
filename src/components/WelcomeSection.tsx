@@ -1,5 +1,13 @@
+import fac1 from '../assets/images/fac1.jpg'
 import gg1 from '../assets/images/gg1.jpeg'
+import img6092 from '../assets/images/IMG_6092.jpg'
 import { SplitSection } from './SplitSection'
+
+const WELCOME_IMAGES = [
+  { src: fac1, alt: 'Thika Sports Club Clubhouse and lawn' },
+  { src: img6092, alt: 'Scenic grounds at Thika Sports Club' },
+  { src: gg1, alt: 'Greens at Thika Sports Club' },
+]
 
 const WELCOME_PARAGRAPHS = [
   'Whether the jacaranda and bougainvillea are in bloom along the sweeping approach or the golden highland light settles across the Alpine-style Clubhouse, a timeless experience awaits your arrival at Thika Sports Club, where you cannot help but feel at home.',
@@ -13,13 +21,12 @@ export function WelcomeSection() {
       id="welcome"
       theme="sage"
       mediaPosition="left"
-      imageSrc={gg1}
-      imageAlt="Fairways and greens at Thika Sports Club"
+      images={WELCOME_IMAGES}
       eyebrow="Unrivalled Excellence"
       heading="Welcome Home"
       paragraphs={WELCOME_PARAGRAPHS}
       ctaLabel="Read more"
-      ctaHref="/heritage"
+      ctaHref="/clubhouse"
     />
   )
 }

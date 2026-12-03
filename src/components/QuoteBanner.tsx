@@ -1,3 +1,5 @@
+import { QuoteReveal } from './QuoteReveal'
+
 interface QuoteBannerProps {
   id: string
   eyebrow: string
@@ -7,6 +9,7 @@ interface QuoteBannerProps {
 
 export function QuoteBanner({ id, eyebrow, quote, caption }: QuoteBannerProps) {
   const eyebrowId = `${id}-eyebrow`
+  const fullQuote = `\u201C${quote}\u201D`
 
   return (
     <section id={id} className="banner" aria-labelledby={eyebrowId}>
@@ -17,7 +20,9 @@ export function QuoteBanner({ id, eyebrow, quote, caption }: QuoteBannerProps) {
           {eyebrow}
         </p>
 
-        <blockquote className="banner__quote">&ldquo;{quote}&rdquo;</blockquote>
+        <blockquote className="banner__quote">
+          <QuoteReveal text={fullQuote} />
+        </blockquote>
 
         <p className="banner__caption">{caption}</p>
       </div>

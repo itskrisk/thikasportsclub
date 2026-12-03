@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import tspLogo from '../assets/Logo/LOGO 3.png'
 import newLogo from '../assets/Logo/NEWLOGO.png'
+import { ROUTES } from '../routes'
 
 interface NavbarProps {
   onOpenLogin: () => void
 }
 
 const MOBILE_MENU_LINKS = [
-  { label: 'Membership', href: '#membership' },
-  { label: 'Careers', href: '#careers' },
-  { label: 'Foundation', href: '#foundation' },
+  { label: 'Membership', to: ROUTES.membership },
+  { label: 'Careers', to: ROUTES.careers },
+  { label: 'Foundation', to: ROUTES.foundation },
 ]
 
 export function Navbar({ onOpenLogin }: NavbarProps) {
@@ -71,8 +73,8 @@ export function Navbar({ onOpenLogin }: NavbarProps) {
         </div>
 
         <div className="navbar__center">
-          <a
-            href="#top"
+          <Link
+            to={ROUTES.home}
             className="navbar__brand"
             aria-label="Thika Sports Club"
             title="Thika Sports Club"
@@ -84,7 +86,7 @@ export function Navbar({ onOpenLogin }: NavbarProps) {
             />
             <span className="navbar__brand-text">Thika Sports Club</span>
             <span className="navbar__brand-sub">Golf</span>
-          </a>
+          </Link>
         </div>
 
         <div className="navbar__right">
@@ -144,14 +146,14 @@ export function Navbar({ onOpenLogin }: NavbarProps) {
 
           <nav className="mobile-menu__nav" aria-label="Mobile navigation">
             {MOBILE_MENU_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.label}
-                href={link.href}
+                to={link.to}
                 className="mobile-menu__link"
                 onClick={() => setMenuOpen(false)}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 

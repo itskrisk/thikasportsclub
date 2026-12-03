@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom'
 import newLogo from '../assets/Logo/NEWLOGO.png'
+import { ROUTES } from '../routes'
 
 const INFORMATION_ITEMS = [
   'Careers',
@@ -19,13 +21,22 @@ const CLUB_ITEMS = [
   'Foundation',
 ]
 
+const CLUB_ROUTE_MAP: Record<string, string> = {
+  Golf: ROUTES.golf,
+  Clubhouse: ROUTES.clubhouse,
+  'Tennis & Health': ROUTES.tennisHealth,
+  Timeline: ROUTES.timeline,
+  Membership: ROUTES.membership,
+  Foundation: ROUTES.foundation,
+}
+
 interface FooterProps {
   onManageCookies: () => void
 }
 
 export function Footer({ onManageCookies }: FooterProps) {
   return (
-    <footer className="footer">
+    <footer id="footer" className="footer">
       <div className="footer__top">
         <div className="footer__columns">
           <div className="footer__col">
@@ -42,9 +53,9 @@ export function Footer({ onManageCookies }: FooterProps) {
                       {item}
                     </button>
                   ) : (
-                    <a href="#top" className="footer__link">
+                    <Link to="/#top" className="footer__link">
                       {item}
-                    </a>
+                    </Link>
                   )}
                 </li>
               ))}
@@ -56,9 +67,12 @@ export function Footer({ onManageCookies }: FooterProps) {
             <ul className="footer__list">
               {CLUB_ITEMS.map((item) => (
                 <li key={item}>
-                  <a href="#top" className="footer__link">
+                  <Link
+                    to={CLUB_ROUTE_MAP[item] ?? '/#top'}
+                    className="footer__link"
+                  >
                     {item}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

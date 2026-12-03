@@ -17,8 +17,7 @@ export function FoundationSection() {
       eyebrow="Developing the next generation"
       heading="TSP Foundation"
       paragraphs={FOUNDATION_PARAGRAPHS}
-      ctaLabel="Read more"
-      ctaHref="/foundation"
+      ctaLabel="Coming soon"
     />
   )
 }
